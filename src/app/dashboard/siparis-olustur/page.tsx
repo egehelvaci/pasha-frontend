@@ -394,6 +394,19 @@ const SiparisOlustur: React.FC = () => {
   const inputClassName =
     'w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition hover:border-slate-400 focus:border-[#00365a] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00365a]/15';
 
+  if (!loading && cartData?.items.some(item => !item?.product)) {
+    return (
+      <div role="alert" className="mx-auto max-w-lg px-6 py-16 text-center">
+        <h2 className="font-semibold">Bazı ürün bilgileri yüklenemedi</h2>
+        <p className="my-4">Sepetiniz korundu. Sipariş oluşturulmadı. Lütfen tekrar deneyin.</p>
+        <button type="button" className="rounded-lg bg-[#00365a] px-5 py-3 text-white"
+          onClick={() => window.location.reload()}>Tekrar dene</button>
+        <button type="button" className="ml-4 underline"
+          onClick={() => router.push('/dashboard/sepetim')}>Sepete dön</button>
+      </div>
+    );
+  }
+
   if (loading) {
     return (
       <div className="min-h-screen bg-[#f7f8fa]">
@@ -718,7 +731,7 @@ const SiparisOlustur: React.FC = () => {
               <div className="max-h-96 overflow-y-auto divide-y divide-slate-100">
                 {cartData.items.map((item) => {
                   const imageUrl =
-                    item.product.productImage &&
+                    typeof item.product.productImage === 'string' &&
                     item.product.productImage !== 'undefined' &&
                     item.product.productImage.trim() !== ''
                       ? item.product.productImage
@@ -741,7 +754,7 @@ const SiparisOlustur: React.FC = () => {
                       )}
                       <div className="min-w-0 flex-1">
                         <h3 className="truncate text-sm font-medium text-slate-900">{item.product.name}</h3>
-                        <p className="text-xs text-slate-500">{item.product.collection.name}</p>
+                        <p className="text-xs text-slate-500">{item.product.collection?.name}</p>
                         <div className="mt-1 flex items-center gap-2">
                           <span className="text-xs text-slate-600">
                             {item.width}x{item.height} cm
